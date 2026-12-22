@@ -10,6 +10,8 @@ from app.config import GROQ_BASE_URL, PROJECT_ROOT, Settings
 def _clear_settings_env(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in Settings.model_fields:
         monkeypatch.delenv(name.upper(), raising=False)
+    for vercel_var in ("VERCEL", "VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        monkeypatch.delenv(vercel_var, raising=False)
 
 
 def make_settings(**overrides: Any) -> Settings:
@@ -101,3 +103,24 @@ def test_reasoning_effort_is_case_insensitive() -> None:
 def test_invalid_settings_are_rejected(overrides: dict[str, Any]) -> None:  # EC-CFG-04
     with pytest.raises(ValidationError):
         make_settings(**overrides)
+
+
+def test_vercel_env_applies_serverless_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("VERCEL_URL", "platepick-preview.vercel.app")
+    monkeypatch.setenv("VERCEL_PROJECT_PRODUCTION_URL", "platepick.vercel.app")
+
+    settings = make_settings()
+
+    assert settings.llm_timeout_seconds == 15.0
+    assert settings.llm_total_timeout_seconds == 25.0
+    assert settings.llm_max_retries == 1
+    assert settings.cors_origins == [
+        "https://platepick.vercel.app",
+        "https://platepick-preview.vercel.app",
+    ]
+
+    explicit = make_settings(llm_timeout_seconds=10.0, cors_origins=["https://custom.example.com"])
+    assert explicit.llm_timeout_seconds == 10.0
+    assert explicit.cors_origins == ["https://custom.example.com"]
+

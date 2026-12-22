@@ -483,3 +483,23 @@ def test_openapi_schema_and_docs_include_examples(
     assert "examples" in components["RecommendationResponse"]
     assert "examples" in components["MetadataResponse"]
     assert "examples" in components["HealthResponse"]
+
+
+def test_vercel_entrypoint_serves_api_without_lifespan() -> None:
+    import runpy
+
+    entrypoint = Path(__file__).resolve().parents[2] / "api" / "index.py"
+    namespace = runpy.run_path(str(entrypoint))
+    vercel_app = namespace["app"]
+
+    # Calling TestClient without a context manager skips ASGI lifespan, matching
+    # serverless adapters that dispatch HTTP scopes directly after cold-start import.
+    client = TestClient(vercel_app)
+    health_resp = client.get("/api/v1/health")
+    meta_resp = client.get("/api/v1/metadata")
+
+    assert health_resp.status_code == 200
+    assert health_resp.json()["dataset_loaded"] is True
+    assert meta_resp.status_code == 200
+    assert meta_resp.json()["city"] == "Bangalore"
+

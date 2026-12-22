@@ -24,6 +24,11 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+!data/processed/restaurants.parquet
+!data/processed/metadata.json
+
+# Vercel CLI
+.vercel/
 
 # Editors / OS
 .vscode/

@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -86,6 +87,21 @@ class Settings(BaseSettings):
             raise ValueError("At least one SCORE_WEIGHT_* value must be greater than 0")
         if self.llm_base_url is None:
             self.llm_base_url = DEFAULT_BASE_URLS[self.llm_provider]
+        if os.getenv("VERCEL"):
+            if "llm_timeout_seconds" not in self.model_fields_set:
+                self.llm_timeout_seconds = 15.0
+            if "llm_total_timeout_seconds" not in self.model_fields_set:
+                self.llm_total_timeout_seconds = 25.0
+            if "llm_max_retries" not in self.model_fields_set:
+                self.llm_max_retries = 1
+            if "cors_origins" not in self.model_fields_set:
+                vercel_origins = [
+                    f"https://{host}"
+                    for env_key in ("VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_URL")
+                    if (host := os.getenv(env_key))
+                ]
+                if vercel_origins:
+                    self.cors_origins = list(dict.fromkeys(vercel_origins))
         return self
 
     @property

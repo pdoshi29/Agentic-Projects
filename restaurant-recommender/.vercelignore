@@ -1,0 +1,16 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+data/raw/
+tests/
+docs/
+scripts/
+stitch_zomato_ai_picks/
+.taste-skill/
+.streamlit/
+frontend/

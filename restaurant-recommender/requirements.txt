@@ -1,0 +1,10 @@
+# Runtime dependencies for the Vercel serverless function (API only).
+# Local development uses pyproject.toml: pip install -e ".[dev]"
+fastapi>=0.110
+pydantic>=2.6
+pydantic-settings>=2.2
+pandas>=2.1
+pyarrow>=15.0
+openai>=3.0
+httpx2>=2.0
+rapidfuzz>=3.6

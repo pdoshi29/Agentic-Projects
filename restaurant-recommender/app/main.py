@@ -3,16 +3,19 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 import uuid
-from collections.abc import AsyncIterator, Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable, MutableMapping
 from contextlib import asynccontextmanager
 from enum import Enum
+from typing import Any
 
 from fastapi import FastAPI, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.routing import Match, Mount
 
 from app.api import routes_meta, routes_recommend
 from app.api.dependencies import DatasetUnavailableError, get_request_id
@@ -273,10 +276,23 @@ def create_app(
 
     app.include_router(routes_recommend.router)
     app.include_router(routes_meta.router)
-    site_dir = PROJECT_ROOT / "frontend" / "site"
-    if site_dir.is_dir():
-        app.mount("/", StaticFiles(directory=site_dir, html=True), name="site")
+    # On Vercel, public/ is served by the CDN and is not bundled into the function.
+    site_dir = PROJECT_ROOT / "public"
+    if not os.getenv("VERCEL") and site_dir.is_dir():
+        app.router.routes.append(
+            _StaticSiteMount("/", app=StaticFiles(directory=site_dir, html=True), name="site")
+        )
     return app
+
+
+class _StaticSiteMount(Mount):
+    """Serves static files at ``/`` without intercepting ``/api/*`` method/404 handling."""
+
+    def matches(self, scope: MutableMapping[str, Any]) -> tuple[Match, MutableMapping[str, Any]]:
+        path = str(scope.get("path", ""))
+        if path == "/api" or path.startswith("/api/"):
+            return Match.NONE, {}
+        return super().matches(scope)
 
 
 app = create_app()
