@@ -1,0 +1,144 @@
+:root {
+  --paper: #f6f1e8;
+  --ink: #1c1712;
+  --muted: #5e5348;
+  --line: #ddd2c3;
+  --mark: #8c3b24;
+  --button-color: #8c3b24;
+  --button-text: #fffaf4;
+  --field: #fffdf9;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Public Sans", system-ui, sans-serif;
+}
+
+.ts-worktop {
+  min-block-size: 100svh;
+  background: var(--paper);
+}
+
+.ts-worktop > .scope {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tools form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 0.9rem;
+  width: 100%;
+}
+
+.tools label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.tools .wide {
+  grid-column: 1 / -1;
+}
+
+input, select {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--field);
+  color: var(--ink);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+.result:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
+.ts-worktop > .work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1rem;
+  place-items: stretch;
+  align-items: start;
+  min-block-size: 0;
+}
+
+.results {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.result {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--field);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.result[aria-current="true"] {
+  border-color: var(--mark);
+  background: #fff7ef;
+}
+
+.result strong {
+  font-size: 1.05rem;
+}
+
+.result span,
+.detail p,
+.status {
+  color: var(--muted);
+}
+
+.detail {
+  padding: 1rem 1.05rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: #fffdf9;
+}
+
+.detail h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.45rem;
+  font-weight: 630;
+}
+
+.facts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.8rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.status {
+  margin: 0;
+}
+
+@media (max-width: 810px) {
+  .tools form,
+  .ts-worktop > .work {
+    grid-template-columns: 1fr;
+  }
+}

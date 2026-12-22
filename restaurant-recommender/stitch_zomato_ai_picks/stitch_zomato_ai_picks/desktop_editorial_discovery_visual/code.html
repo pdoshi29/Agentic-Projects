@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlatePick — Editorial Discovery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0E0F13',
+        'on-background': '#F2F4F8',
+        'surface': '#171A21',
+        'on-surface': '#F2F4F8',
+        'surface-elevated': '#1E222B',
+        'on-surface-elevated': '#F2F4F8',
+        'on-surface-variant': '#9AA3B2',
+        'muted': '#6B7385',
+        'outline': '#262A33',
+        'primary': '#E23744',
+        'on-primary': '#0D0D0D',
+        'primary-container': '#410007',
+        'on-primary-container': '#FFDAD8',
+        'secondary': '#F5A524',
+        'on-secondary': '#2A1800',
+        'secondary-container': '#462B00',
+        'on-secondary-container': '#FFDDB5',
+        'success': '#2FBF71',
+        'on-success': '#00210E',
+        'success-container': '#0B2E1B',
+        'on-success-container': '#7CF0AB',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '180ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navbar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface/90 backdrop-blur-md border-b border-outline px-gutter-lg flex items-center">
+      <div class="w-full max-w-[1376px] mx-auto flex items-center justify-between gap-gutter-md">
+        <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-gradient-to-br from-primary to-primary/80 text-on-primary shadow-[0_0_20px_rgba(226,55,68,0.45)]">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+          </span>
+          <span class="font-headline text-title-lg tracking-tight text-on-surface" data-design-text-token="title-lg">PlatePick</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#top-picks" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors" data-design-text-token="label-lg">Top Picks</a>
+          <a href="#gallery" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">Gallery</a>
+          <a href="#reviews" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">Reviews</a>
+          <a href="#reserve" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-design-text-token="label-lg">Reserve</a>
+        </nav>
+        <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-elevated border border-outline text-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">auto_awesome</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">AI powered by LLM</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <!-- 1. Full-Bleed Dark-Scrimmed Hero Banner -->
+      <section class="relative overflow-hidden border-b border-outline">
+        <img src="images/image_1.png" alt="Curated Bangalore dining spread with wood-fired pizza and spiced biryani" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-b from-background/85 via-background/75 to-background"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-gutter-lg py-20 lg:py-28 flex flex-col items-center text-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface/90 border border-outline text-secondary font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+            <span>Bangalore Curated Dining</span>
+          </span>
+          <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Best Food &amp; AI-Curated Dining Experiences
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty" data-design-text-token="body-lg">
+            Tell us your neighborhood, budget, and mood—our AI ranks Bangalore&#39;s top tables with transparent reasoning and instant booking options.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <a href="#reserve" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:brightness-110 hover:shadow-[0_0_24px_rgba(226,55,68,0.45)] active:scale-[0.98]">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Get Recommendations</span>
+            </a>
+            <a href="#top-picks" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface/90 border border-outline text-on-surface font-label text-label-lg hover:border-primary/60 transition-colors">
+              <span data-design-text-token="label-lg">Explore Top Picks</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 4-Column "Choose Your Best Pick" Visual Card Grid -->
+      <section id="top-picks" class="w-full max-w-[1376px] mx-auto px-gutter-lg py-section">
+        <div class="flex flex-col items-center text-center gap-gutter-xs mb-gutter-xl">
+          <span class="font-label text-label-md text-secondary uppercase tracking-wider" data-design-text-token="label-md">AI Ranked</span>
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Choose Your Best Food</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-lg text-pretty" data-design-text-token="body-md">
+            Handpicked Bangalore favorites in Indiranagar, scored for taste, speed, and value for two.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Card 1 -->
+          <article class="rounded-lg bg-surface border border-primary/60 overflow-hidden flex flex-col shadow-[0_8px_28px_-8px_rgba(226,55,68,0.22)] transition-transform duration-card-lift hover:-translate-y-0.5">
+            <img src="images/image_2.png" alt="Andhra-style chicken biryani at Meghana Foods" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/40 text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#1 Top Pick</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  4.4
+                </span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Meghana Foods</h3>
+              <p class="font-body text-body-md text-on-surface-variant flex-1 text-pretty" data-design-text-token="body-md">
+                Signature boneless Andhra biryani in Indiranagar with fast dinner service.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-outline">
+                <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">₹800 for two</span>
+                <a href="#reserve" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:brightness-110" data-design-text-token="label-md">Book Table</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="rounded-lg bg-surface border border-outline overflow-hidden flex flex-col transition-transform duration-card-lift hover:-translate-y-0.5 hover:border-primary/40">
+            <img src="images/image_3.png" alt="Wood-fired sourdough pizza at Toit Brewpub" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#2 Pick</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  4.5
+                </span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Toit Brewpub</h3>
+              <p class="font-body text-body-md text-on-surface-variant flex-1 text-pretty" data-design-text-token="body-md">
+                Wood-fired sourdough pizzas and craft brews on 100 Feet Road.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-outline">
+                <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">₹1,150 for two</span>
+                <a href="#reserve" class="px-3 py-1.5 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-md hover:border-primary" data-design-text-token="label-md">Book Table</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="rounded-lg bg-surface border border-outline overflow-hidden flex flex-col transition-transform duration-card-lift hover:-translate-y-0.5 hover:border-primary/40">
+            <img src="images/image_4.png" alt="Burmese Khowsuey noodle bowl at Burma Burma" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#3 Pick</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  4.6
+                </span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Burma Burma</h3>
+              <p class="font-body text-body-md text-on-surface-variant flex-1 text-pretty" data-design-text-token="body-md">
+                Aromatic Khowsuey and crisp tea-leaf salads on 12th Main.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-outline">
+                <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">₹1,100 for two</span>
+                <a href="#reserve" class="px-3 py-1.5 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-md hover:border-primary" data-design-text-token="label-md">Book Table</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="rounded-lg bg-surface border border-outline overflow-hidden flex flex-col transition-transform duration-card-lift hover:-translate-y-0.5 hover:border-primary/40">
+            <img src="images/image_5.png" alt="Red velvet cupcakes and tiramisu at Glen&#39;s Bakehouse" class="w-full aspect-[4/3] object-cover">
+            <div class="p-gutter-md flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#4 Pick</span>
+                <span class="inline-flex items-center gap-1 font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  4.4
+                </span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Glen&#39;s Bakehouse</h3>
+              <p class="font-body text-body-md text-on-surface-variant flex-1 text-pretty" data-design-text-token="body-md">
+                Cozy courtyard cafe famous for mini red-velvet cupcakes and thin-crust pizzas.
+              </p>
+              <div class="flex items-center justify-between pt-gutter-xs border-t border-outline">
+                <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">₹650 for two</span>
+                <a href="#reserve" class="px-3 py-1.5 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-md hover:border-primary" data-design-text-token="label-md">Order Now</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Split Editorial Spotlight + Bento Food Gallery -->
+      <section id="gallery" class="bg-surface border-y border-outline py-section">
+        <div class="w-full max-w-[1376px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center">
+          <div class="flex flex-col items-start gap-gutter-md">
+            <span class="font-label text-label-md text-secondary uppercase tracking-wider" data-design-text-token="label-md">Why Zomato AI Picks</span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Come for the food, stay for the zero-guesswork match
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Instead of scrolling through hundreds of generic listings, our LLM reads thousands of verified Bangalore diner notes, wait-time patterns, and menu highlights to explain exactly why each table fits your evening.
+            </p>
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-success/50 bg-success-container/40 text-success font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                <span>Online order verified</span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-success/50 bg-success-container/40 text-success font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">event_available</span>
+                <span>Instant table booking</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Asymmetric 3-Photo Bento Grid -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <img src="images/image_2.png" alt="Steaming biryani bowl" class="w-full h-full object-cover rounded-lg border border-outline row-span-2">
+            <img src="images/image_3.png" alt="Wood-fired pizza" class="w-full aspect-[4/3] object-cover rounded-lg border border-outline">
+            <img src="images/image_4.png" alt="Burmese Khowsuey" class="w-full aspect-[4/3] object-cover rounded-lg border border-outline">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Diner Feedback Spotlight -->
+      <section id="reviews" class="w-full max-w-[1376px] mx-auto px-gutter-lg py-section">
+        <div class="rounded-lg bg-surface border border-outline p-gutter-xl grid grid-cols-1 md:grid-cols-[200px_1fr] gap-gutter-xl items-center">
+          <img src="images/image_6.png" alt="Bangalore diners enjoying dinner together" class="w-44 h-44 mx-auto rounded-full object-cover border-2 border-primary/60">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-secondary uppercase tracking-wider" data-design-text-token="label-md">Diner Feedback</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">&#34;Picked our Indiranagar dinner spot in 20 seconds.&#34;</h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              We wanted lively ambiance under ₹1,200 for two near 100 Feet Road without a 45-minute wait. The AI summary compared Meghana Foods and Toit side by side and nailed the recommendation.
+            </p>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ananya Rao • Koramangala, Bangalore</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Split Table Reservation & Quick AI Finder -->
+      <section id="reserve" class="bg-surface border-t border-outline py-section">
+        <div class="w-full max-w-[1376px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-secondary uppercase tracking-wider" data-design-text-token="label-md">Quick Finder</span>
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Reserve Your Favorite Table in Bangalore
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-lg">
+              Enter your area, budget, and dining notes to get AI-ranked tables with instant booking availability.
+            </p>
+          </div>
+
+          <form class="rounded-lg bg-surface-elevated border border-outline p-gutter-lg flex flex-col gap-gutter-md" onsubmit="return false;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Neighborhood</span>
+                <input type="text" value="Indiranagar" class="w-full rounded bg-surface border border-outline px-3 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Budget (for two)</span>
+                <input type="text" value="Medium (₹500–1200)" class="w-full rounded bg-surface border border-outline px-3 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Craving or occasion</span>
+              <input type="text" placeholder="e.g., family-friendly, rooftop, quick dinner" class="w-full rounded bg-surface border border-outline px-3 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:brightness-110 active:scale-[0.98]">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Get AI Recommendations</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

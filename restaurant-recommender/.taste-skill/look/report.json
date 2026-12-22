@@ -1,0 +1,638 @@
+{
+ "format": "taste-look/1",
+ "kind": "site",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 0,
+   "firstBytes": 4111539,
+   "samples": 52,
+   "shape": {
+    "type": [
+     50,
+     350,
+     102,
+     -30
+    ],
+    "fill": [
+     247,
+     217,
+     210
+    ],
+    "bands": [
+     96,
+     2108,
+     2916
+    ],
+    "menu": [
+     [
+      56,
+      6,
+      6,
+      3
+     ],
+     [
+      64,
+      6,
+      4,
+      3
+     ],
+     [
+      71,
+      6,
+      5,
+      3
+     ],
+     [
+      77,
+      6,
+      3,
+      3
+     ]
+    ],
+    "heading": [
+     53,
+     27,
+     31,
+     11
+    ],
+    "media": [
+     13,
+     11,
+     36,
+     62
+    ],
+    "action": [
+     57,
+     89,
+     26,
+     3
+    ],
+    "rhythm": [],
+    "tones": [
+     4,
+     9,
+     10,
+     3,
+     3,
+     2,
+     6,
+     19,
+     16,
+     6,
+     5,
+     2,
+     5,
+     13,
+     10,
+     7,
+     3,
+     2,
+     2,
+     4,
+     4,
+     3,
+     3,
+     2
+    ],
+    "accent": 1
+   },
+   "controls": 22,
+   "findings": [
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Computed colors give 3.75:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "depth",
+     "where": "page",
+     "what": "Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?"
+    },
+    {
+     "level": "review",
+     "code": "weight",
+     "where": "page",
+     "what": "4.1 MB measured. Defer secondary media. Use srcset and open originals on demand."
+    }
+   ],
+   "counts": {
+    "keyboard": 5,
+    "contrast": 1,
+    "depth": 1,
+    "weight": 1
+   },
+   "inspectMs": 7327,
+   "image": "desktop.jpg",
+   "frames": [
+    0
+   ],
+   "elapsedMs": 7377
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 0,
+   "firstBytes": 4111539,
+   "samples": 48,
+   "shape": {
+    "type": [
+     32,
+     350,
+     102,
+     -30
+    ],
+    "fill": [
+     247,
+     217,
+     210
+    ],
+    "bands": [
+     96,
+     2602,
+     2939,
+     3254,
+     3658
+    ],
+    "heading": [
+     4,
+     40,
+     92,
+     8
+    ],
+    "media": [
+     4,
+     11,
+     92,
+     26
+    ],
+    "action": [
+     9,
+     86,
+     74,
+     5
+    ],
+    "rhythm": []
+   },
+   "controls": 18,
+   "findings": [
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Computed colors give 3.75:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "depth",
+     "where": "page",
+     "what": "Fewer than eight likely sections. Count each form, gallery or comparison once. Exclude credits. Which question is unanswered?"
+    },
+    {
+     "level": "review",
+     "code": "weight",
+     "where": "page",
+     "what": "4.1 MB measured. Defer secondary media. Use srcset and open originals on demand."
+    }
+   ],
+   "counts": {
+    "touch": 3,
+    "keyboard": 5,
+    "contrast": 1,
+    "depth": 1,
+    "weight": 1
+   },
+   "inspectMs": 5390,
+   "image": "phone.jpg",
+   "frames": [
+    0
+   ],
+   "elapsedMs": 5433
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 0,
+   "firstBytes": 4111539,
+   "samples": 52,
+   "shape": {
+    "type": [
+     36,
+     350,
+     102,
+     -30
+    ],
+    "fill": [
+     247,
+     217,
+     210
+    ],
+    "menu": [
+     [
+      48,
+      7,
+      9,
+      3
+     ],
+     [
+      59,
+      7,
+      6,
+      3
+     ],
+     [
+      68,
+      7,
+      7,
+      3
+     ],
+     [
+      78,
+      7,
+      4,
+      3
+     ]
+    ],
+    "heading": [
+     53,
+     28,
+     36,
+     10
+    ],
+    "media": [
+     8,
+     13,
+     41,
+     62
+    ],
+    "action": [
+     53,
+     52,
+     18,
+     7
+    ],
+    "rhythm": []
+   },
+   "controls": 22,
+   "findings": [
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Computed colors give 3.75:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "weight",
+     "where": "page",
+     "what": "4.1 MB measured. Defer secondary media. Use srcset and open originals on demand."
+    }
+   ],
+   "counts": {
+    "keyboard": 5,
+    "contrast": 1,
+    "weight": 1
+   },
+   "inspectMs": 5327,
+   "image": "1024x768.jpg",
+   "elapsedMs": 5373
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 0,
+   "firstBytes": 4111539,
+   "samples": 52,
+   "shape": {
+    "type": [
+     48,
+     350,
+     102,
+     -30
+    ],
+    "fill": [
+     201,
+     44,
+     57
+    ],
+    "menu": [
+     [
+      39,
+      5,
+      11,
+      2
+     ],
+     [
+      54,
+      5,
+      8,
+      2
+     ],
+     [
+      66,
+      5,
+      9,
+      2
+     ],
+     [
+      79,
+      5,
+      6,
+      2
+     ]
+    ],
+    "heading": [
+     2,
+     46,
+     96,
+     10
+    ],
+    "media": [
+     2,
+     9,
+     96,
+     34
+    ],
+    "action": [
+     6,
+     99,
+     88,
+     1
+    ],
+    "rhythm": []
+   },
+   "controls": 22,
+   "findings": [
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Computed colors give 3.75:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "weight",
+     "where": "page",
+     "what": "4.1 MB measured. Defer secondary media. Use srcset and open originals on demand."
+    }
+   ],
+   "counts": {
+    "keyboard": 5,
+    "contrast": 1,
+    "weight": 1
+   },
+   "inspectMs": 5268,
+   "image": "768x1024.jpg",
+   "elapsedMs": 5333
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 0,
+   "firstBytes": 4111539,
+   "samples": 48,
+   "shape": {
+    "type": [
+     32,
+     350,
+     102,
+     -30
+    ],
+    "fill": [
+     247,
+     217,
+     210
+    ],
+    "heading": [
+     5,
+     47,
+     90,
+     9
+    ],
+    "media": [
+     5,
+     13,
+     90,
+     31
+    ],
+    "action": [
+     5,
+     71,
+     58,
+     7
+    ],
+    "rhythm": []
+   },
+   "controls": 18,
+   "findings": [
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "touch",
+     "where": "div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > input:nth-of-type(1)",
+     "what": "Check tap area and spacing."
+    },
+    {
+     "level": "review",
+     "code": "keyboard",
+     "where": "div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+     "what": "Check keyboard access."
+    },
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+     "what": "Computed colors give 3.75:1 against the nearest solid surface. Inspect actual pixels, aim for 4.5:1."
+    },
+    {
+     "level": "review",
+     "code": "weight",
+     "where": "page",
+     "what": "4.1 MB measured. Defer secondary media. Use srcset and open originals on demand."
+    }
+   ],
+   "counts": {
+    "touch": 3,
+    "keyboard": 5,
+    "contrast": 1,
+    "weight": 1
+   },
+   "inspectMs": 5342,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 32,
+     "root": 16,
+     "extra": 0
+    }
+   ],
+   "elapsedMs": 5588
+  }
+ ],
+ "readyMs": 705,
+ "sampledMs": 29811,
+ "elapsedMs": 30718,
+ "page": "page.jpg",
+ "overview": "overview.jpg"
+}

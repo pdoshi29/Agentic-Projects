@@ -1,0 +1,94 @@
+{
+  "dataset_version": "7c8c9d2ea3da",
+  "built_at": "2026-12-20T10:04:25+00:00",
+  "source": "tests\\fixtures\\sample_raw.csv",
+  "city": "Bangalore",
+  "row_count": 36,
+  "locations": [
+    "BTM",
+    "Banashankari",
+    "Basavanagudi",
+    "Church Street",
+    "Indiranagar",
+    "JP Nagar",
+    "Koramangala 5th Block",
+    "Marathahalli",
+    "RT Nagar",
+    "Whitefield"
+  ],
+  "areas": [
+    "BTM",
+    "Banashankari",
+    "Bannerghatta Road",
+    "Basavanagudi",
+    "Brigade Road",
+    "Brookefield",
+    "Frazer Town",
+    "Indiranagar",
+    "Jayanagar",
+    "Marathahalli",
+    "Old Airport Road",
+    "Whitefield"
+  ],
+  "cuisines": [
+    "andhra",
+    "arabian",
+    "asian",
+    "bakery",
+    "bbq",
+    "biryani",
+    "burger",
+    "cafe",
+    "chinese",
+    "continental",
+    "desserts",
+    "european",
+    "fast food",
+    "finger food",
+    "italian",
+    "juices",
+    "mediterranean",
+    "momos",
+    "mughlai",
+    "nepalese",
+    "north indian",
+    "pizza",
+    "rolls",
+    "salad",
+    "sandwich",
+    "seafood",
+    "south indian",
+    "street food",
+    "thai",
+    "tibetan"
+  ],
+  "tags": [
+    "quick_service",
+    "family_friendly",
+    "fine_dining",
+    "cafe",
+    "nightlife",
+    "buffet",
+    "desserts",
+    "delivery",
+    "table_booking"
+  ],
+  "budget_tiers": {
+    "low": {
+      "min": null,
+      "max": 500
+    },
+    "medium": {
+      "min": 501,
+      "max": 1200
+    },
+    "high": {
+      "min": 1201,
+      "max": null
+    }
+  },
+  "rating_range": {
+    "min": 1.8,
+    "max": 4.9
+  }
+}

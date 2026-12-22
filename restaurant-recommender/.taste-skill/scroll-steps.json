@@ -1,0 +1,5 @@
+[
+  [["scroll", ".pp-tgrid"], ["see", ".pp-tgrid", "Trending"]],
+  [["scroll", ".pp-about"], ["see", ".pp-about", "About PlatePick"]],
+  [["scroll", ".st-key-pp_shelf_wrap"], ["see", ".pp-sec-head", "Seven cuisine guides"]]
+]

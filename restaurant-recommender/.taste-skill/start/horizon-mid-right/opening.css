@@ -1,0 +1,340 @@
+/* Keep the skyline unbroken. Check text contrast and keep the subject clear of any inset. */
+.ts-horizon {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(min(1.25rem, 6vw), 3.8vw, 6rem);
+  min-block-size: min(96svh, 78vw);
+  padding: var(--space);
+  gap: clamp(.85rem, 1.65vw, 2rem);
+  align-items: center;
+  grid-template-columns: 2fr 1fr 3fr;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-areas:
+    ". . ."
+    ". . title"
+    ". . context"
+    ". . action"
+    ". . menu";
+  min-block-size: 100svh;
+}
+.ts-horizon > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+:where(.ts-horizon :is(img, video, svg, canvas)) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+.ts-horizon > .title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(1.9rem, 7.4vw, 10rem);
+  font-weight: 635;
+  letter-spacing: -0.024em;
+  line-height: 0.99;
+  align-self: end;
+  justify-self: end;
+  text-align: end;
+}
+.ts-horizon > .context {
+  grid-area: context;
+  font-size: clamp(1.125rem, 1.56vw, 2rem);
+  max-inline-size: 41ch;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  justify-self: end;
+  text-align: end;
+}
+.ts-horizon > .work {
+  grid-area: 1 / 1 / -1 / -1;
+  align-self: stretch;
+  position: relative;
+  min-block-size: 15rem;
+  margin: calc(-1 * var(--space));
+  z-index: -1;
+}
+.ts-horizon > .action {
+  grid-area: action;
+  justify-self: start;
+  min-inline-size: min-content;
+  overflow-wrap: break-word;
+  align-self: start;
+  justify-self: end;
+  text-align: end;
+}
+.ts-horizon > .menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem 1.35rem;
+  font-size: clamp(1rem, .8rem + .36vw, 1.325rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  align-self: end;
+  justify-self: end;
+  text-align: end;
+}
+.ts-horizon > .work :is(img,svg,video,canvas) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+@media not all and (max-width: 760px) {
+  .ts-horizon > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }
+}
+@media (max-width: 760px) {
+  .ts-horizon {
+    grid-template-columns: 34fr 66fr;
+    grid-template-rows: 1fr auto auto .8fr auto auto;
+    grid-template-areas:
+      "work work"
+      ". title"
+      ". context"
+      ". ."
+      "action action"
+      "menu menu";
+    min-block-size: auto;
+    background: var(--paper, Canvas);
+    color: var(--ink, CanvasText);
+    padding: 0;
+    gap: 0;
+    min-block-size: 94svh;
+  }
+  .ts-horizon > .title {
+    font-size: clamp(1.65rem, 8.2vw, 11rem);
+    justify-self: start;
+    text-align: start;
+    align-self: start;
+    padding: var(--space);
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+    max-inline-size: 92vw;
+    justify-self: stretch;
+    text-align: end;
+    background: var(--paper, Canvas);
+  }
+  .ts-horizon > .context {
+    justify-self: start;
+    text-align: start;
+    align-self: start;
+    padding: var(--space);
+    justify-self: stretch;
+    text-align: end;
+    background: var(--paper, Canvas);
+    padding-block: 0;
+  }
+  .ts-horizon > .work {
+    grid-area: work;
+    margin: 0;
+    min-block-size: 0;
+    z-index: -1;
+    grid-row: 1 / 5;
+    margin-right: 34vw;
+  }
+  .ts-horizon > .action {
+    box-sizing: border-box;
+    min-inline-size: auto;
+    max-inline-size: 100%;
+    text-align: start;
+    justify-self: start;
+    text-align: start;
+    align-self: start;
+    padding: var(--space);
+    justify-self: stretch;
+    text-align: end;
+    background: var(--paper, Canvas);
+  }
+  .ts-horizon > .menu {
+    justify-self: start;
+    text-align: start;
+    align-self: start;
+    flex-direction: row;
+    align-items: center;
+    justify-self: stretch;
+    justify-content: space-between;
+    padding: var(--space);
+  }
+  .ts-horizon > .work :is(img,svg,video,canvas) {
+    object-position: 60% 50%;
+  }
+}
+.ts-horizon {
+  font-family: "Public Sans", system-ui, sans-serif;
+}
+.ts-horizon > .title {
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-weight: 350;
+  letter-spacing: -0.03em;
+}
+.ts-horizon > .menu {
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.ts-horizon > .menu > :is([rel~=home],[data-ts-home]) {
+  font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem);
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+.ts-horizon :where(button, input, select, textarea) {
+  font: inherit;
+}
+.ts-horizon [hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+.ts-horizon > .action > .ts-button {
+  --ts-fill: var(--button-color, var(--mark, var(--ink, #18191c)));
+  --ts-label: var(--button-text, var(--paper, #fff));
+  display: inline-block;
+  align-content: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 2.75rem;
+  min-block-size: 3.125em;
+  padding: .78em min(1.42em, 24px);
+  appearance: none;
+  border: 0;
+  border-radius: 1.5625em;
+  color: var(--ts-label);
+  background: var(--ts-fill);
+  text-decoration: none;
+  font: inherit;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 590;
+  line-height: 1.28;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ts-horizon > .action > .ts-button::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px var(--ts-fill);
+}
+.ts-horizon > .action > .ts-button:focus-visible {
+  outline: 2px solid #131416;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.ts-horizon > .action > .ts-button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .65;
+  filter: grayscale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ts-horizon > .action > .ts-button::before {
+    transition: box-shadow 180ms ease-out;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ts-horizon > .action > .ts-button:not(:disabled, [aria-disabled="true"]):hover::before {
+    box-shadow: inset 0 0 0 2px var(--ts-fill), inset 0 0 0 3px var(--ts-label);
+  }
+}
+.ts-horizon > .action > .ts-button:not(:disabled, [aria-disabled="true"]):active::before {
+  transition-duration: 90ms;
+  box-shadow: inset 0 0 0 .19em var(--ts-fill), inset 0 .22em .1em .14em rgb(0 0 0 / .2);
+}
+@supports (background-clip: text) and (-webkit-text-fill-color: transparent) {
+  @media screen and (forced-colors: none) and (hover: hover) and (pointer: fine) {
+    .ts-horizon > .action > .ts-button:not(:disabled, [aria-disabled="true"]):has(> span:only-child) {
+      padding: 0;
+      background-image: radial-gradient(closest-side, var(--ts-label) 100%, transparent 100%);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 0% 0%;
+    }
+    .ts-horizon > .action > .ts-button:not(:disabled, [aria-disabled="true"]):has(> span:only-child) > span {
+      display: block;
+      min-block-size: inherit;
+      align-content: center;
+      box-sizing: border-box;
+      padding: .78em var(--ts-side,min(1.42em, 24px));
+      border: 0;
+      pointer-events: none;
+      background-color: var(--ts-label);
+      background-image: radial-gradient(closest-side, var(--ts-fill) 100%, transparent 100%);
+      background-repeat: no-repeat;
+      background-size: inherit;
+      background-position: inherit;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .ts-horizon > .action > .ts-button:not(:disabled, [aria-disabled="true"]):has(> span:only-child):hover {
+      background-size: 146% 146%;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ts-horizon > .action > .ts-button:not(:disabled, [aria-disabled="true"]):has(> span:only-child) {
+        transition: background-size 230ms cubic-bezier(.36,.1,.17,1);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-horizon > .action > .ts-button::before {
+    transition: none !important;
+  }
+}
+@media print {
+  .ts-horizon > .action > .ts-button {
+    color: black;
+    background: none;
+    border: 1px solid;
+  }
+  .ts-horizon > .action > .ts-button::before {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .ts-horizon > .action > .ts-button {
+    color: ButtonText;
+    border: 1px solid;
+    background: ButtonFace;
+    padding-inline: 1em;
+  }
+  .ts-horizon > .action > .ts-button::before {
+    display: none;
+  }
+  .ts-horizon > .action > .ts-button:focus-visible {
+    outline-color: Highlight;
+  }
+  .ts-horizon > .action > .ts-button:is(:disabled, [aria-disabled="true"]) {
+    color: GrayText;
+    opacity: 1;
+  }
+}
+
+.ts-horizon > .action:has(> .ts-button:only-child) {
+  container: ts-action / inline-size;
+  contain-intrinsic-inline-size: min(11rem, 244px);
+  justify-self: stretch;
+  box-sizing: border-box;
+}
+.ts-horizon > .action > .ts-button {
+  font-size: clamp(1rem, min(.95rem + .27vw, 7.15cqi), 1.375rem);
+  font-weight: 590;
+  text-wrap: balance;
+}
+@container ts-action (width < 14rem) {
+  .ts-horizon > .action > .ts-button {
+    --ts-side: clamp(.29em, 12cqi - .8rem, .72em);
+    font-size: 1rem; padding-inline: var(--ts-side);
+  }
+}

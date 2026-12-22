@@ -1,0 +1,16 @@
+User preferences:
+- Location: $location
+- Budget: $budget
+- Cuisines: $cuisines
+- Minimum rating: $min_rating
+- Additional preferences:
+<user_preferences>
+$additional_preferences
+</user_preferences>
+
+Filters relaxed to find enough options: $relaxed
+
+Candidates ($candidate_count, pre-sorted by rating and popularity, one JSON object per line):
+$candidates
+
+Return the best $max_results recommendations as a JSON object.
