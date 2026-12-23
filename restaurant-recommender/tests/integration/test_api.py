@@ -485,12 +485,16 @@ def test_openapi_schema_and_docs_include_examples(
     assert "examples" in components["HealthResponse"]
 
 
-def test_vercel_entrypoint_serves_api_without_lifespan() -> None:
-    import runpy
+def test_vercel_entrypoint_serves_api_without_lifespan(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.config import get_settings
+    from app.main import build_default_app
 
-    entrypoint = Path(__file__).resolve().parents[2] / "api" / "index.py"
-    namespace = runpy.run_path(str(entrypoint))
-    vercel_app = namespace["app"]
+    monkeypatch.setenv("VERCEL", "1")
+    get_settings.cache_clear()
+    try:
+        vercel_app = build_default_app()
+    finally:
+        get_settings.cache_clear()
 
     # Calling TestClient without a context manager skips ASGI lifespan, matching
     # serverless adapters that dispatch HTTP scopes directly after cold-start import.

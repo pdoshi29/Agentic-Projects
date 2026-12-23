@@ -16,8 +16,7 @@ Deploy PlatePick (FastAPI backend + static site in `public/`) to Vercel as a sin
 ## 2. Target architecture
 
 ```
-Browser ──► Vercel CDN ──► /            -> public/ static site
-                      └──► /api/*       -> api/index.py (FastAPI serverless function)
+Browser ──► Vercel CDN ──► /            -> public/ static site`n                      └──► /api/*       -> app/main.py (FastAPI serverless function)
                                               ├─ reads bundled parquet + metadata.json
                                               └─ calls Groq (LLM) over HTTPS
 ```
@@ -48,45 +47,21 @@ Browser ──► Vercel CDN ──► /            -> public/ static site
 
 Do not commit `data/raw/` (the ~570 MB `zomato.csv`). Do not run `scripts/ingest.py` during the Vercel build, because the download is too large and slow.
 
-### 4.2 Serverless entrypoint
+### 4.2 Entrypoint (zero-config FastAPI)
 
-Create `api/index.py`:
+Vercel auto-detects FastAPI from `app/main.py`, which exposes the module-level ASGI `app`. No `api/` folder, rewrites or `vercel.json` are needed.
 
-```python
-from app.main import app  # Vercel detects the ASGI `app` object
-```
+An earlier version used `api/index.py` with a `functions` block in `vercel.json`. The build failed with `[unused_function] The pattern "api/index.py" defined in functions doesn't match any Serverless Functions`, because Vercel built `app/main.py` as the FastAPI entrypoint instead. Both were removed.
 
-### 4.3 `vercel.json`
+When the `VERCEL` environment variable is set, `app/main.py` (`build_default_app`) loads the dataset and LLM client at import time. Requests then work even if the serverless adapter does not run the ASGI lifespan, and warm invocations reuse the loaded data.
 
-```json
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "",
-  "outputDirectory": "public",
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }],
-  "functions": {
-    "api/index.py": {
-      "maxDuration": 60,
-      "includeFiles": "{app/**,data/processed/**}",
-      "excludeFiles": "{tests/**,docs/**,scripts/**,frontend/**,public/**,stitch_zomato_ai_picks/**,.taste-skill/**,data/raw/**}"
-    }
-  }
-}
-```
+### 4.3 Function duration
 
-- `includeFiles` makes sure the `app/` package, the prompt templates in `app/llm/prompts/`, and the dataset are packaged with the function.
-- `maxDuration: 60` is the Hobby plan maximum. Check current limits in the Vercel dashboard.
+There is no `vercel.json`, so Vercel's default function duration applies. If you need a specific limit, set it in the dashboard (Project, then Settings, then Functions). The LLM timeouts in 4.6 keep requests well under it.
 
 ### 4.4 Static site
 
-Option A (simplest): leave `app.mount("/", StaticFiles(...))` in `app/main.py`. FastAPI serves the site and the API, and the function handles all routes.
-
-Option B (recommended): serve the site from the CDN.
-1. Move or copy `frontend/site/*` to `public/`.
-2. Keep the `/api/*` rewrite only.
-
-Implemented: the site now lives in `public/`. `app/main.py` mounts `public/` when it exists, so local `uvicorn app.main:app` still serves the site. On Vercel, `public/` is excluded from the function bundle and served by the CDN. A `.vercelignore` keeps tests, docs, scripts, design assets and raw data out of the upload.
-
+The site lives in `public/` (moved from `frontend/site/`). On Vercel, files in `public/` are served from the CDN at `/`. `app/main.py` also mounts `public/` (skipping `/api/*`), so local `uvicorn app.main:app` serves the site and the API on one port. A `.vercelignore` keeps tests, docs, scripts, design assets and raw data out of the upload.
 ### 4.5 Dependencies
 
 Vercel installs from `requirements.txt` (or `pyproject.toml`). Add a `requirements.txt` with only what the API needs:
@@ -143,7 +118,7 @@ Add under Project, then Settings, then Environment Variables, for Production and
 1. Push the changes from section 4 to `main`.
 2. In Vercel, choose Add New, then Project, and import `pdoshi29/Agentic-Projects`.
 3. Set **Root Directory** to `restaurant-recommender`.
-4. Framework preset: **Other**. Leave the build command empty.
+4. Framework preset: **FastAPI** (auto-detected) or **Other**. Leave the build and output settings at their defaults.
 5. Add the environment variables from section 5.
 6. Click Deploy. Every later push to `main` redeploys; other branches get preview URLs.
 
@@ -188,5 +163,5 @@ Replace `$URL` with the deployment URL.
 ## 10. Follow-ups (optional)
 
 - Add a custom domain.
-- Add the `api/index.py` import and a `/api/v1/health` check to CI (`pytest` already covers the app).
+- Add a `/api/v1/health` check to CI (`pytest` already covers the app).
 - Add rate limiting on `/api/v1/recommendations` to protect LLM usage and cost.

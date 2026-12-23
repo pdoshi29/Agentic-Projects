@@ -276,9 +276,10 @@ def create_app(
 
     app.include_router(routes_recommend.router)
     app.include_router(routes_meta.router)
-    # On Vercel, public/ is served by the CDN and is not bundled into the function.
+    # On Vercel, public/ is normally served by the CDN before the function is reached; mounting it
+    # here is a harmless fallback and serves the site when running locally.
     site_dir = PROJECT_ROOT / "public"
-    if not os.getenv("VERCEL") and site_dir.is_dir():
+    if site_dir.is_dir():
         app.router.routes.append(
             _StaticSiteMount("/", app=StaticFiles(directory=site_dir, html=True), name="site")
         )
@@ -295,4 +296,20 @@ class _StaticSiteMount(Mount):
         return super().matches(scope)
 
 
-app = create_app()
+def build_default_app() -> FastAPI:
+    """Build the module-level ASGI app.
+
+    On Vercel the dataset and LLM client are loaded eagerly at import time, so requests work
+    even if the serverless adapter does not run the ASGI lifespan, and warm invocations reuse them.
+    """
+    cfg = get_settings()
+    if os.getenv("VERCEL"):
+        return create_app(
+            cfg,
+            repository=RestaurantRepository(cfg),
+            llm_client=build_llm_client(cfg),
+        )
+    return create_app(cfg)
+
+
+app = build_default_app()
