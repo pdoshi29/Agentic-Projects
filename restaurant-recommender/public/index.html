@@ -1,69 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PlatePick</title>
-  <meta name="description" content="Find Bangalore restaurants by location, budget, cuisine, and rating.">
-  <link rel="stylesheet" href="font.css">
-  <link rel="stylesheet" href="opening.css">
-  <link rel="stylesheet" href="site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PlatePick: restaurant picks for Bangalore</title>
+  <meta name="theme-color" content="#120F0D">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: #120F0D; color: #F4EEE6;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
+    #status { min-height: 100%; display: grid; place-items: center; padding: 24px; text-align: center; }
+    #status p { max-width: 34rem; margin: 0 0 12px; line-height: 1.5; color: #C9BFB3; }
+    #status h1 { margin: 0 0 12px; font-size: 1.4rem; color: #F4EEE6; }
+    code { background: #231E1A; padding: 2px 6px; border-radius: 6px; }
+    a { color: #E23744; }
+    #open { position: fixed; right: 12px; bottom: 12px; z-index: 2; padding: 6px 10px;
+      border-radius: 8px; background: #231E1Acc; font-size: 0.8rem; text-decoration: none;
+      display: none; }
+  </style>
 </head>
 <body>
-  <section class="ts-worktop">
-    <h1 class="title">Find a restaurant</h1>
-    <p class="scope" id="scope">Bangalore catalogue</p>
-
-    <div class="work">
-      <div class="results" id="results" aria-live="polite"></div>
-      <article class="detail" id="detail" aria-live="polite">
-        <h2>Choose a restaurant</h2>
-        <p>Select a place from the list to see its rating, cost, and why it fits.</p>
-      </article>
+  <div id="status">
+    <div>
+      <h1 id="status-title">Loading PlatePick...</h1>
+      <p id="status-text">The app can take up to 30 seconds to wake up if nobody has used it recently.</p>
+      <p><a id="status-link" href="#" hidden>Open the app in a new tab</a></p>
     </div>
+  </div>
+  <iframe id="app" title="PlatePick" allow="clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <a id="open" href="#" target="_blank" rel="noopener">Open full page</a>
 
-    <div class="tools">
-      <form id="filters">
-        <label>
-          Location
-          <select name="location" id="location" required></select>
-        </label>
-        <label>
-          Budget
-          <select name="budget" id="budget">
-            <option value="">Any budget</option>
-            <option value="low">Low, up to ₹500 for two</option>
-            <option value="medium">Medium, ₹501 to ₹1,200 for two</option>
-            <option value="high">High, above ₹1,200 for two</option>
-          </select>
-        </label>
-        <label>
-          Cuisine
-          <select name="cuisine" id="cuisine">
-            <option value="">Any cuisine</option>
-          </select>
-        </label>
-        <label>
-          Minimum rating
-          <select name="min_rating" id="min_rating">
-            <option value="0">Any rating</option>
-            <option value="3">3.0 and up</option>
-            <option value="4">4.0 and up</option>
-            <option value="4.5">4.5 and up</option>
-          </select>
-        </label>
-        <label class="wide">
-          Other preferences
-          <input name="preferences" id="preferences" maxlength="300" placeholder="Family-friendly, quick service">
-        </label>
-      </form>
-    </div>
+  <script>
+    // Set this to your Streamlit Community Cloud URL after deploying the app
+    // (for example "https://platepick.streamlit.app"). Leave empty until then.
+    // A ?app=<url> query parameter overrides it, which is handy for previews.
+    var STREAMLIT_URL = "";
 
-    <div class="actions">
-      <button class="ts-button" type="submit" form="filters">Find restaurants</button>
-      <p class="status" id="status">Loading the Bangalore catalogue.</p>
-    </div>
-  </section>
-  <script src="app.js" defer></script>
+    var override = new URLSearchParams(location.search).get("app");
+    var base = (override || STREAMLIT_URL || "").trim();
+    var title = document.getElementById("status-title");
+    var text = document.getElementById("status-text");
+
+    if (!/^https:\/\/[^\s]+$/.test(base)) {
+      title.textContent = "PlatePick is not connected yet";
+      text.innerHTML = "Set <code>STREAMLIT_URL</code> in <code>public/index.html</code> to the Streamlit app URL, " +
+        "then redeploy. The classic version is still available at <a href=\"classic.html\">/classic.html</a>.";
+    } else {
+      var url = new URL(base);
+      url.searchParams.set("embed", "true");
+      var frame = document.getElementById("app");
+      var link = document.getElementById("status-link");
+      var open = document.getElementById("open");
+      link.href = base; link.hidden = false;
+      open.href = base;
+      frame.addEventListener("load", function () {
+        document.getElementById("status").style.display = "none";
+        frame.style.display = "block";
+        open.style.display = "block";
+      });
+      frame.src = url.toString();
+    }
+  </script>
 </body>
 </html>

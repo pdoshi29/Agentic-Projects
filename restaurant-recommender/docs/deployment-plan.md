@@ -165,3 +165,43 @@ Replace `$URL` with the deployment URL.
 - Add a custom domain.
 - Add a `/api/v1/health` check to CI (`pytest` already covers the app).
 - Add rate limiting on `/api/v1/recommendations` to protect LLM usage and cost.
+
+## 11. Streamlit UI on Streamlit Community Cloud, embedded in the Vercel URL
+
+The Vercel URL shows the Streamlit UI (the one that runs on port 8501 locally) by embedding it. The Streamlit app is hosted on Streamlit Community Cloud and calls the Vercel API.
+
+```
+Browser -> https://<project>.vercel.app/  (public/index.html, full-screen iframe)
+              |-> https://<app>.streamlit.app/?embed=true  (Streamlit UI)
+                      |-> https://<project>.vercel.app/api/v1/...  (FastAPI on Vercel)
+```
+
+The previous static site is still served at `/classic.html`.
+
+### 11.1 Deploy the Streamlit app
+
+1. Go to <https://share.streamlit.io> and sign in with GitHub.
+2. Create an app from `pdoshi29/Agentic-Projects`, branch `main`, main file `restaurant-recommender/frontend/streamlit_app.py`.
+3. Under Advanced settings, choose Python 3.11 or newer and add this secret:
+   ```
+   API_BASE_URL = "https://<project>.vercel.app"
+   ```
+   Top-level Streamlit secrets are exposed as environment variables, which is how `api_base_url()` reads it.
+4. Dependencies come from `restaurant-recommender/frontend/requirements.txt` (streamlit and httpx only).
+5. Deploy and note the app URL, for example `https://platepick.streamlit.app`.
+
+### 11.2 Theme
+
+Streamlit Cloud reads `.streamlit/config.toml` from the repository root, not from `restaurant-recommender/.streamlit/`. To keep the dark theme, a copy of `restaurant-recommender/.streamlit/config.toml` is committed at the root of `Agentic-Projects` as `.streamlit/config.toml`. Keep the two files in sync.
+
+### 11.3 Connect the Vercel page
+
+1. In `public/index.html`, set `STREAMLIT_URL` to the Streamlit app URL.
+2. Commit and push; Vercel redeploys. Test first with `https://<project>.vercel.app/?app=https://<app>.streamlit.app`.
+
+### 11.4 Checks and caveats
+
+- The API must be reachable from Streamlit Cloud. If Vercel Deployment Protection is enabled for the production domain, the Streamlit app's requests get a 401. Turn it off for production, or use the public production URL.
+- Streamlit Community Cloud puts idle apps to sleep. The first visit after a quiet period can take about 30 seconds.
+- Some browsers restrict third-party content in iframes. Use the "Open full page" link in the corner if the embedded view does not load.
+- The Streamlit request timeout is 45 s, above the 25 s LLM timeout used on Vercel, so the API's fallback can finish first.
