@@ -45,7 +45,14 @@ _MARKDOWN_SPECIAL_RE = re.compile(r"([\\`*_{}\[\]()#+\-.!|<>~$:])")
 
 
 def api_base_url() -> str:
-    return os.environ.get("API_BASE_URL", DEFAULT_API_BASE_URL).rstrip("/")
+    """Resolve the API URL from the environment, then Streamlit secrets, then the local default."""
+    value = os.environ.get("API_BASE_URL", "").strip()
+    if not value:
+        try:
+            value = str(st.secrets.get("API_BASE_URL", "")).strip()
+        except Exception:  # no secrets.toml locally raises; treat it as unset
+            value = ""
+    return (value or DEFAULT_API_BASE_URL).rstrip("/")
 
 
 # --------------------------------------------------------------------------- API client
