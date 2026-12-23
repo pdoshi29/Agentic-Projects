@@ -301,14 +301,22 @@ def build_default_app() -> FastAPI:
 
     On Vercel the dataset and LLM client are loaded eagerly at import time, so requests work
     even if the serverless adapter does not run the ASGI lifespan, and warm invocations reuse them.
+    Errors during cold-start loading are logged rather than crashing module import so
+    ``/api/v1/health`` can still report structured JSON diagnostics.
     """
     cfg = get_settings()
     if os.getenv("VERCEL"):
-        return create_app(
-            cfg,
-            repository=RestaurantRepository(cfg),
-            llm_client=build_llm_client(cfg),
-        )
+        loaded_repo: RestaurantRepository | None = None
+        loaded_llm: LLMClient | None = None
+        try:
+            loaded_repo = RestaurantRepository(cfg)
+        except Exception as exc:
+            logger.exception("Failed to load dataset on cold start: %s", exc)
+        try:
+            loaded_llm = build_llm_client(cfg)
+        except Exception as exc:
+            logger.exception("Failed to initialize LLM client on cold start: %s", exc)
+        return create_app(cfg, repository=loaded_repo, llm_client=loaded_llm)
     return create_app(cfg)
 
 

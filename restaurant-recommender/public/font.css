@@ -1,8 +1,8 @@
 /* Keep OFL.txt with this file. */
-:root { --taste-gap-publicsans: normal; }
+:root { --taste-gap-publicsans: -0.03em; }
 .ts-title {
   font-family: "Public Sans", system-ui, sans-serif;
-  font-weight: 630;
+  font-weight: 350;
   letter-spacing: var(--taste-gap-publicsans);
 }
 @font-face {

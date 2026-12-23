@@ -501,9 +501,18 @@ def test_vercel_entrypoint_serves_api_without_lifespan(monkeypatch: pytest.Monke
     client = TestClient(vercel_app)
     health_resp = client.get("/api/v1/health")
     meta_resp = client.get("/api/v1/metadata")
+    home_resp = client.get("/")
+    css_resp = client.get("/styles.css")
+    js_resp = client.get("/app.js")
+    shelf_resp = client.get("/cuisine_shelf/index.html")
 
     assert health_resp.status_code == 200
     assert health_resp.json()["dataset_loaded"] is True
     assert meta_resp.status_code == 200
     assert meta_resp.json()["city"] == "Bangalore"
+    assert home_resp.status_code == 200
+    assert "PlatePick" in home_resp.text
+    assert css_resp.status_code == 200
+    assert js_resp.status_code == 200
+    assert shelf_resp.status_code == 200
 

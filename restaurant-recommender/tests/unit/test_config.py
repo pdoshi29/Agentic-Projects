@@ -124,3 +124,17 @@ def test_vercel_env_applies_serverless_defaults(monkeypatch: pytest.MonkeyPatch)
     assert explicit.llm_timeout_seconds == 10.0
     assert explicit.cors_origins == ["https://custom.example.com"]
 
+
+def test_cors_origins_accepts_comma_separated_or_json_env(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("CORS_ORIGINS", "https://platepick.vercel.app, http://localhost:8501")
+    assert make_settings().cors_origins == [
+        "https://platepick.vercel.app",
+        "http://localhost:8501",
+    ]
+
+    monkeypatch.setenv("CORS_ORIGINS", '["https://only.vercel.app"]')
+    assert make_settings().cors_origins == ["https://only.vercel.app"]
+
+

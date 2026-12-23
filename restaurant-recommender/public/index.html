@@ -2,66 +2,173 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>PlatePick: restaurant picks for Bangalore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlatePick · Find restaurants you'll love</title>
+  <meta name="description" content="Bangalore restaurants, shortlisted for you — AI-ranked picks grounded in the PlatePick catalogue.">
   <meta name="theme-color" content="#120F0D">
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; background: #120F0D; color: #F4EEE6;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
-    #status { min-height: 100%; display: grid; place-items: center; padding: 24px; text-align: center; }
-    #status p { max-width: 34rem; margin: 0 0 12px; line-height: 1.5; color: #C9BFB3; }
-    #status h1 { margin: 0 0 12px; font-size: 1.4rem; color: #F4EEE6; }
-    code { background: #231E1A; padding: 2px 6px; border-radius: 6px; }
-    a { color: #E23744; }
-    #open { position: fixed; right: 12px; bottom: 12px; z-index: 2; padding: 6px 10px;
-      border-radius: 8px; background: #231E1Acc; font-size: 0.8rem; text-decoration: none;
-      display: none; }
-  </style>
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="status">
-    <div>
-      <h1 id="status-title">Loading PlatePick...</h1>
-      <p id="status-text">The app can take up to 30 seconds to wake up if nobody has used it recently.</p>
-      <p><a id="status-link" href="#" hidden>Open the app in a new tab</a></p>
-    </div>
+  <div class="pp-page">
+    <nav class="pp-nav" aria-label="Main">
+      <button type="button" class="pp-brand-name" id="brand-home">PlatePick</button>
+      <div class="pp-nav-links" id="nav-links">
+        <a href="#search">Find a table</a>
+        <a href="#cuisines">Cuisines</a>
+        <a href="#trending">Trending</a>
+        <a href="#about">About</a>
+      </div>
+      <span class="pp-city" id="nav-city">Bangalore</span>
+    </nav>
+
+    <div id="boot-error" hidden></div>
+
+    <!-- Reusable search form (mounted in Home search panel or Results refine drawer) -->
+    <template id="form-host-template"></template>
+    <form id="search-form" novalidate hidden>
+      <div class="pp-form-grid">
+        <div class="pp-field">
+          <div class="pp-field-head">
+            <label class="pp-label" for="loc-input">Neighbourhood</label>
+          </div>
+          <div class="pp-combo-wrap" id="loc-combo">
+            <input
+              id="loc-input"
+              class="pp-control"
+              type="text"
+              autocomplete="off"
+              placeholder="Type to search neighbourhoods…"
+              aria-autocomplete="list"
+              aria-controls="loc-list"
+            >
+            <ul id="loc-list" class="pp-dropdown" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <div class="pp-field">
+          <div class="pp-field-head">
+            <label class="pp-label" for="budget-select">Budget for two</label>
+          </div>
+          <select id="budget-select" class="pp-select">
+            <option value="any">Any budget</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="pp-field">
+          <div class="pp-field-head">
+            <label class="pp-label" for="cuisine-input">Cuisines</label>
+          </div>
+          <div class="pp-combo-wrap" id="cuisine-combo">
+            <div class="pp-multiselect" id="cuisine-box">
+              <span id="cuisine-tags" style="display:contents"></span>
+              <input
+                id="cuisine-input"
+                class="pp-multi-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Any cuisine"
+              >
+            </div>
+            <ul id="cuisine-list" class="pp-dropdown" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <div class="pp-field">
+          <div class="pp-field-head">
+            <label class="pp-label" for="rating-range">Minimum rating</label>
+            <span class="pp-slider-val" id="rating-val">0.0</span>
+          </div>
+          <div class="pp-slider-box">
+            <input id="rating-range" class="pp-range" type="range" min="0" max="5" step="0.5" value="0">
+            <div class="pp-slider-ticks"><span>0.0</span><span>5.0</span></div>
+          </div>
+        </div>
+
+        <div class="pp-field">
+          <div class="pp-field-head">
+            <label class="pp-label" for="topk-input">Number of results</label>
+          </div>
+          <div class="pp-stepper">
+            <input id="topk-input" type="number" min="1" max="10" step="1" value="5">
+            <button type="button" class="pp-step-btn" id="topk-dec" aria-label="Decrease number of results">−</button>
+            <button type="button" class="pp-step-btn" id="topk-inc" aria-label="Increase number of results">+</button>
+          </div>
+        </div>
+
+        <div class="pp-field">
+          <div class="pp-field-head">
+            <label class="pp-label" for="prefs-input">Anything else?</label>
+          </div>
+          <input
+            id="prefs-input"
+            class="pp-control"
+            type="text"
+            maxlength="300"
+            placeholder="e.g. family-friendly, rooftop, quick service"
+          >
+        </div>
+      </div>
+
+      <button type="submit" class="pp-submit-btn" id="submit-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span id="submit-label">Find restaurants</span>
+      </button>
+    </form>
+
+    <!-- HOME VIEW -->
+    <main id="home-view" hidden>
+      <div id="hero-slot"></div>
+
+      <section class="pp-search-panel">
+        <h2 class="pp-search-title">Find your table</h2>
+        <p class="pp-search-sub">Your filters are kept exactly. Leave one on Any to include everything.</p>
+        <div id="home-form-slot"></div>
+      </section>
+
+      <div id="presets-wrap" hidden>
+        <div class="pp-presets-label">Popular searches</div>
+        <div class="pp-presets-row" id="presets-row"></div>
+      </div>
+
+      <div id="cuisines" class="pp-anchor"></div>
+      <div class="pp-sec-head">
+        <h2 class="pp-sec-title">Seven cuisine guides, curated for your table</h2>
+        <p class="pp-sec-sub" id="shelf-sub">Turn the shelf, open a guide, and press Find spots to search Bangalore for that cuisine.</p>
+      </div>
+      <div class="pp-shelf-wrap">
+        <iframe src="cuisine_shelf/index.html" height="640" title="Seven cuisine guides" loading="lazy"></iframe>
+      </div>
+
+      <div id="trending-slot"></div>
+      <div id="about-slot"></div>
+    </main>
+
+    <!-- RESULTS VIEW -->
+    <main id="results-view" hidden>
+      <div class="pp-results-controls">
+        <button type="button" class="pp-secondary-btn" id="back-home-btn">← Back to home</button>
+        <details class="pp-expander" id="refine-expander">
+          <summary>Refine your search</summary>
+          <div class="pp-expander-body" id="results-form-slot"></div>
+        </details>
+      </div>
+
+      <div id="results-output" aria-live="polite"></div>
+    </main>
+
+    <footer class="pp-footer">
+      <span class="pp-brand-name pp-brand-sm">PlatePick</span>
+      <div class="pp-footer-text">© 2026 PlatePick, Bangalore. Menus, prices and timings can change, so check with the restaurant before you go.</div>
+    </footer>
   </div>
-  <iframe id="app" title="PlatePick" allow="clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  <a id="open" href="#" target="_blank" rel="noopener">Open full page</a>
 
-  <script>
-    // Set this to your Streamlit Community Cloud URL after deploying the app
-    // (for example "https://platepick.streamlit.app"). Leave empty until then.
-    // A ?app=<url> query parameter overrides it, which is handy for previews.
-    var STREAMLIT_URL = "";
-
-    var override = new URLSearchParams(location.search).get("app");
-    var base = (override || STREAMLIT_URL || "").trim();
-    var title = document.getElementById("status-title");
-    var text = document.getElementById("status-text");
-
-    if (!/^https:\/\/[^\s]+$/.test(base)) {
-      title.textContent = "PlatePick is not connected yet";
-      text.innerHTML = "Set <code>STREAMLIT_URL</code> in <code>public/index.html</code> to the Streamlit app URL, " +
-        "then redeploy. The classic version is still available at <a href=\"classic.html\">/classic.html</a>.";
-    } else {
-      var url = new URL(base);
-      url.searchParams.set("embed", "true");
-      var frame = document.getElementById("app");
-      var link = document.getElementById("status-link");
-      var open = document.getElementById("open");
-      link.href = base; link.hidden = false;
-      open.href = base;
-      frame.addEventListener("load", function () {
-        document.getElementById("status").style.display = "none";
-        frame.style.display = "block";
-        open.style.display = "block";
-      });
-      frame.src = url.toString();
-    }
-  </script>
+  <script src="app.js" defer></script>
 </body>
 </html>

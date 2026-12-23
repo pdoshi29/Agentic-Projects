@@ -1,10 +1,11 @@
+import json
 import os
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, SecretStr, field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -56,8 +57,18 @@ class Settings(BaseSettings):
     cache_ttl_seconds: int = Field(3600, ge=0)
     cache_max_entries: int = Field(1024, gt=0)
 
-    cors_origins: list[str] = ["http://localhost:8501"]
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:8501"]
     log_level: LogLevel = "INFO"
+
+    @field_validator("cors_origins", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, value: object) -> object:
+        if isinstance(value, str):
+            raw = value.strip()
+            if raw.startswith("["):
+                return json.loads(raw)
+            return [origin.strip() for origin in raw.split(",") if origin.strip()]
+        return value
 
     @field_validator("data_path", "metadata_path")
     @classmethod
@@ -85,6 +96,14 @@ class Settings(BaseSettings):
         )
         if sum(weights) <= 0:
             raise ValueError("At least one SCORE_WEIGHT_* value must be greater than 0")
+        if "data_path" not in self.model_fields_set and not self.data_path.exists():
+            bundled_data = PROJECT_ROOT / "app" / "data" / "processed" / "restaurants.parquet"
+            if bundled_data.exists():
+                self.data_path = bundled_data
+        if "metadata_path" not in self.model_fields_set and not self.metadata_path.exists():
+            bundled_meta = PROJECT_ROOT / "app" / "data" / "processed" / "metadata.json"
+            if bundled_meta.exists():
+                self.metadata_path = bundled_meta
         if self.llm_base_url is None:
             self.llm_base_url = DEFAULT_BASE_URLS[self.llm_provider]
         if os.getenv("VERCEL"):
